@@ -1,10 +1,10 @@
+import "server-only";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { redirect } from "next/navigation";
 import { staffToken } from "@/lib/server";
 import { queueQuestion } from "./actions";
 import sources from "@/lib/assessment/sources.json";
-import stem from "@/private/assessment/stem.json";
-import languages from "@/private/assessment/languages.json";
-import reasoning from "@/private/assessment/reasoning.json";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "ตรวจต้นฉบับข้อสอบ", robots: { index: false, follow: false } };
@@ -16,6 +16,28 @@ const subjects = {
   social: "สังคมศึกษา",
   logic: "การคิดเชิงตรรกะ",
 };
+type DraftQuestion = {
+  grade: number;
+  subject: string;
+  skill: string;
+  prompt: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+};
+const draftFiles = ["stem.json", "languages.json", "reasoning.json"] as const;
+
+async function readDraftBank(file: (typeof draftFiles)[number]): Promise<DraftQuestion[]> {
+  try {
+    const content = await readFile(join(process.cwd(), "private", "assessment", file), "utf8");
+    const data: unknown = JSON.parse(content);
+    return Array.isArray(data) ? (data as DraftQuestion[]) : [];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+
 export default async function Factory({
   searchParams,
 }: {
@@ -25,7 +47,8 @@ export default async function Factory({
   const params = await searchParams;
   const grade = ["4", "5", "6"].includes(params.grade ?? "") ? Number(params.grade) : 4;
   const subject = Object.hasOwn(subjects, params.subject ?? "") ? params.subject! : "math";
-  const items = [...stem, ...languages, ...reasoning].filter(
+  const drafts = (await Promise.all(draftFiles.map(readDraftBank))).flat();
+  const items = drafts.filter(
     (q) => q.grade === grade && q.subject === subject,
   );
   return (
@@ -75,6 +98,7 @@ export default async function Factory({
         <button className="button primary">แสดงต้นฉบับ</button>
       </form>
       <p>ฉบับร่าง {items.length} ข้อ</p>
+      {items.length === 0 && <p>ยังไม่มีฉบับร่างสำหรับระดับชั้นและวิชาที่เลือก</p>}
       {items.map((q) => (
         <article className="notice-card" key={q.prompt}>
           <p>{q.skill}</p>
