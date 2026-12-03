@@ -1,0 +1,22 @@
+-- Public estimates only. No payment or enrollment entitlement.
+begin;
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('online_large','กลุ่ม 4–8 คน',120,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('online_small','กลุ่ม 2–3 คน',180,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('online_private','ตัวต่อตัว',300,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('tutor_large','กลุ่ม 4–8 คน',150,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('tutor_small','กลุ่ม 2–3 คน',220,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('tutor_private','ตัวต่อตัว',350,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('home_large','กลุ่ม 4–8 คน',200,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('home_small','กลุ่ม 2–3 คน',280,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('home_private','ตัวต่อตัว',450,'hour','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('ai_basic','Basic',199,'month','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('ai_personal','Personalized',399,'month','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('ai_teacher','AI + Teacher Support',699,'month','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('ai_year','Annual Personalized',3990,'year','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('hybrid_starter','Starter',990,'package','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('hybrid_smart','Smart',1990,'package','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('hybrid_intensive','Intensive',3990,'package','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('hybrid_premium','Private Premium',6990,'package','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('plan','แผนรายบุคคลฉบับละเอียด',490,'once','published','2026-12-01');
+insert into public.academy_prices(code,label,amount,kind,status,valid_from) values('diagnostic','ประเมินพื้นฐาน 5 วิชา',0,'once','published','2026-12-01');
+commit;

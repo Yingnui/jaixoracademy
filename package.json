@@ -1,0 +1,45 @@
+{
+  "name": "jaixora-academy",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0 <27"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/domain.test.ts tests/tuition-v2.test.ts",
+    "test:integration": "node --test tests/db.integration.mjs",
+    "test:e2e": "playwright test --grep-invert accessibility",
+    "test:a11y": "playwright test --grep accessibility",
+    "check:security": "node scripts/security-check.mjs && npm audit --omit=dev",
+    "format": "prettier --write 'app/**/*.{ts,tsx,css}' 'components/**/*.tsx' 'lib/**/*.{ts,json}' 'docs/**/*.md' 'tests/**/*.{ts,mjs}' 'scripts/**/*.mjs' '*.md' '*.json' '*.mjs' '*.ts'",
+    "format:check": "prettier --check 'app/**/*.{ts,tsx,css}' 'components/**/*.tsx' 'lib/**/*.{ts,json}' 'docs/**/*.md' 'tests/**/*.{ts,mjs}' 'scripts/**/*.mjs' '*.md' '*.json' '*.mjs' '*.ts'"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/noto-sans-thai": "5.3.0",
+    "lucide-react": "1.85.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@electric-sql/pglite": "0.6.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "dotenv": "18.0.10",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

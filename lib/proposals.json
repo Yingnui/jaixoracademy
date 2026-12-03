@@ -1,0 +1,135 @@
+[
+  {
+    "code": "online_large",
+    "label": "กลุ่ม 4–8 คน",
+    "amount": 120,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "online_small",
+    "label": "กลุ่ม 2–3 คน",
+    "amount": 180,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "online_private",
+    "label": "ตัวต่อตัว",
+    "amount": 300,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "tutor_large",
+    "label": "กลุ่ม 4–8 คน",
+    "amount": 150,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "tutor_small",
+    "label": "กลุ่ม 2–3 คน",
+    "amount": 220,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "tutor_private",
+    "label": "ตัวต่อตัว",
+    "amount": 350,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "home_large",
+    "label": "กลุ่ม 4–8 คน",
+    "amount": 200,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "home_small",
+    "label": "กลุ่ม 2–3 คน",
+    "amount": 280,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "home_private",
+    "label": "ตัวต่อตัว",
+    "amount": 450,
+    "kind": "hour",
+    "waives_plan": false
+  },
+  {
+    "code": "ai_basic",
+    "label": "Basic",
+    "amount": 199,
+    "kind": "month",
+    "waives_plan": false
+  },
+  {
+    "code": "ai_personal",
+    "label": "Personalized",
+    "amount": 399,
+    "kind": "month",
+    "waives_plan": false
+  },
+  {
+    "code": "ai_teacher",
+    "label": "AI + Teacher Support",
+    "amount": 699,
+    "kind": "month",
+    "waives_plan": true
+  },
+  {
+    "code": "ai_year",
+    "label": "Annual Personalized",
+    "amount": 3990,
+    "kind": "year",
+    "waives_plan": false
+  },
+  {
+    "code": "hybrid_starter",
+    "label": "Starter",
+    "amount": 990,
+    "kind": "package",
+    "waives_plan": true
+  },
+  {
+    "code": "hybrid_smart",
+    "label": "Smart",
+    "amount": 1990,
+    "kind": "package",
+    "waives_plan": true
+  },
+  {
+    "code": "hybrid_intensive",
+    "label": "Intensive",
+    "amount": 3990,
+    "kind": "package",
+    "waives_plan": true
+  },
+  {
+    "code": "hybrid_premium",
+    "label": "Private Premium",
+    "amount": 6990,
+    "kind": "package",
+    "waives_plan": true
+  },
+  {
+    "code": "plan",
+    "label": "แผนรายบุคคลฉบับละเอียด",
+    "amount": 490,
+    "kind": "once",
+    "waives_plan": false
+  },
+  {
+    "code": "diagnostic",
+    "label": "ประเมินพื้นฐาน 5 วิชา",
+    "amount": 0,
+    "kind": "once",
+    "waives_plan": false
+  }
+]

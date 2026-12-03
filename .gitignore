@@ -1,0 +1,14 @@
+node_modules
+.next
+.env*
+!.env.example
+.vercel
+test-results
+playwright-report
+*.tsbuildinfo
+supabase/.temp
+supabase/.branches
+private/assessment/
+__pycache__/
+*.py[cod]
+.DS_Store
